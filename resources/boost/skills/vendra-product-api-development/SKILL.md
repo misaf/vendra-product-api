@@ -46,6 +46,9 @@ Expose read models as API Platform resources in `src/ApiResource`, served by the
 - Reference related resources with `Misaf\VendraApi\ApiResource\ResourceReference` instead of embedding foreign models.
 - Register the `src/ApiResource` directory into `api-platform.resources` and tag each state provider as `ProviderInterface` in the module service provider.
 - Keep resources read-only unless a mutation is an explicit product decision.
+- Keep featured storefront products scoped to the same tenant and active categories as the public catalog. Preserve the rank and product ID order and retain the existing `inStock` field.
+- Select and map the same compare-at and sale-date columns in standalone and embedded price resources. Use the Product domain's promotion window to decide when to expose them.
+- Keep the stock refresh projection limited to `id`, `inStock`, and `quantity`. Share the product catalog's active-category scope and include sold-out products so clients can remove them from availability.
 
 ## Resource DTO Standards
 
@@ -84,3 +87,5 @@ Use Pest tests to protect API contracts.
 - Keep Pest architecture tests in `tests/ArchTest.php`: the `php`, `security`, and `laravel` presets, plus an expectation that the module stays tenant-agnostic, e.g. `arch()->expect('Misaf\VendraProductApi')->not->toUse('Misaf\VendraTenant')`. The API module may depend on `Misaf\VendraProduct`, but not on any concrete tenant provider.
 - Run checks from the host app: `php artisan test --compact --testsuite=vendra-product-api` and `composer stan`.
 - If PHP files changed, run Pint for the touched code: `vendor/bin/pint --dirty --format agent` from the host app.
+
+- Use the category name translations as fallback alt text for embedded category media. Preserve any supplied localized alt text from the asset.

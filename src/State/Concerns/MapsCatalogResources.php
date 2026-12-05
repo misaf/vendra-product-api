@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Misaf\VendraApi\ApiResource\ResourceReference;
 use Misaf\VendraApi\State\Concerns\MapsResourceReferences;
 use Misaf\VendraApi\State\Concerns\NormalizesResourceValues;
+use Misaf\VendraMultimediaApi\ApiResource\MultimediaResource;
 use Misaf\VendraMultimediaApi\State\MultimediaResourceFactory;
 use Misaf\VendraMultimediaApi\State\PublicMultimedia;
 use Misaf\VendraProduct\Models\Product;
@@ -53,14 +54,20 @@ trait MapsCatalogResources
             options: $this->attributeReferences($product),
             createdAt: $product->created_at->toAtomString(),
             updatedAt: $product->updated_at->toAtomString(),
+            reviewCount: $product->published_reviews_count ?? 0,
+            averageRating: $product->published_reviews_avg_rating === null
+                ? null
+                : round((float) $product->published_reviews_avg_rating, 2),
         );
     }
 
     protected function toCategoryResource(ProductCategory $category): ProductCategoryResource
     {
+        $name = $this->normalizeTranslations($category->getTranslations('name'));
+
         return new ProductCategoryResource(
             id: $category->id,
-            name: $this->normalizeTranslations($category->getTranslations('name')),
+            name: $name,
             slug: $this->normalizeTranslations($category->getTranslations('slug')),
             description: $this->normalizeTranslationDocuments($category->getTranslations('description')),
             position: $category->position,
@@ -71,7 +78,7 @@ trait MapsCatalogResources
             multimedia: $category->relationLoaded('multimedia')
                 ? $category->multimedia
                     ->filter(fn (Model $media): bool => PublicMultimedia::isPublic($media))
-                    ->map(MultimediaResourceFactory::make(...))
+                    ->map(fn (Model $media): MultimediaResource => MultimediaResourceFactory::makeWithAlt($media, $name))
                     ->values()
                     ->all()
                 : [],
@@ -83,6 +90,7 @@ trait MapsCatalogResources
     protected function toPriceResource(ProductPrice $price, ?Product $product = null): ProductPriceResource
     {
         $product ??= $price->product;
+        $promotionActive = $price->hasActivePromotion();
 
         return new ProductPriceResource(
             id: $price->id,
@@ -91,6 +99,9 @@ trait MapsCatalogResources
             currency: $price->currency_code,
             formatted: $price->formattedPrice(),
             product: $this->productReference($product),
+            compareAtMinorAmount: $promotionActive ? $price->compare_at_minor_amount : null,
+            saleStartsAt: $promotionActive ? $price->sale_starts_at?->toAtomString() : null,
+            saleEndsAt: $promotionActive ? $price->sale_ends_at?->toAtomString() : null,
         );
     }
 
