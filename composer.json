@@ -1,6 +1,8 @@
 {
     "name": "misaf/vendra-product-api",
     "description": "API services for the vendra-product module",
+    "license": "MIT",
+    "type": "vendra-module",
     "keywords": [
         "laravel",
         "filamentphp",
@@ -8,8 +10,6 @@
         "vendra",
         "product-api"
     ],
-    "homepage": "https://github.com/misaf/vendra-product-api",
-    "license": "MIT",
     "authors": [
         {
             "name": "Ehsan Mahmoodi",
@@ -17,56 +17,29 @@
             "role": "Developer"
         }
     ],
-    "type": "vendra-module",
+    "homepage": "https://github.com/misaf/vendra-product-api",
+    "support": {
+        "issues": "https://github.com/misaf/vendra-product-api/issues",
+        "source": "https://github.com/misaf/vendra-product-api"
+    },
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "illuminate/support": "^13.0",
-        "misaf/vendra-api": "^1.0",
-        "misaf/vendra-localization": "^1.0",
-        "misaf/vendra-multimedia-api": "^1.0",
-        "misaf/vendra-product": "^1.0",
+        "misaf/vendra-api": "self.version",
+        "misaf/vendra-multimedia-api": "self.version",
+        "misaf/vendra-product": "self.version",
+        "misaf/vendra-support": "self.version",
         "spatie/laravel-package-tools": "^1.93.1"
     },
-    "require-dev": {
-        "fakerphp/faker": "^1.24.1",
-        "larastan/larastan": "^3.10.0",
-        "laravel-json-api/testing": "^3.2",
-        "laravel/boost": "^2.4.12",
-        "laravel/pint": "^1.29.3",
-        "misaf/vendra-testing": "^1.0",
-        "mockery/mockery": "^1.6.12",
-        "nunomaduro/collision": "^8.9.4",
-        "orchestra/testbench": "^11.1",
-        "pestphp/pest": "^4.7.5",
-        "pestphp/pest-plugin-arch": "^4.0.2",
-        "pestphp/pest-plugin-laravel": "^4.1",
-        "pestphp/pest-plugin-profanity": "^4.2.1",
-        "pestphp/pest-plugin-type-coverage": "^4.0.4",
-        "phpstan/extension-installer": "^1.4.3",
-        "staudenmeir/belongs-to-through": "^2.18"
+    "suggest": {
+        "misaf/vendra-attribute-api": "Install this in the host application to expose product attribute-value schemas, relationships, and filters."
     },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
     "autoload": {
         "psr-4": {
             "Misaf\\VendraProductApi\\": "src/"
         }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Misaf\\VendraProductApi\\Tests\\": "tests/"
-        }
-    },
-    "extra": {
-        "laravel": {
-            "providers": [
-                "Misaf\\VendraProductApi\\Providers\\ProductApiServiceProvider"
-            ]
-        }
-    },
-    "scripts": {
-        "analyse": "vendor/bin/phpstan analyse",
-        "format": "vendor/bin/pint",
-        "test": "vendor/bin/pest",
-        "test-coverage": "vendor/bin/pest --coverage"
     },
     "config": {
         "allow-plugins": {
@@ -78,11 +51,12 @@
         "preferred-install": "dist",
         "sort-packages": true
     },
-    "support": {
-        "issues": "https://github.com/misaf/vendra-product-api/issues",
-        "source": "https://github.com/misaf/vendra-product-api"
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Misaf\\VendraProductApi\\Providers\\ProductApiServiceProvider"
+            ]
+        }
     },
-    "minimum-stability": "stable",
-    "prefer-stable": true,
     "$schema": "https://getcomposer.org/schema.json"
 }

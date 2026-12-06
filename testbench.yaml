@@ -1,2 +1,0 @@
-providers:
-  - Misaf\VendraProductApi\Tests\Support\TestbenchServiceProvider
